@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lanternfall — Beacon Guard Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div id="title-block">
+    <div id="game-title">🏮 LANTERNFALL</div>
+    <div id="map-label">Map 1 · Ember Shore</div>
+  </div>
+  <div id="turn-order-wrap">
+    <div id="turn-order-label">TURN ORDER</div>
+    <div id="turn-order"></div>
+  </div>
+  <div id="phase-block">
+    <div id="phase-banner">PLAYER PHASE</div>
+    <div id="turn-counter">Turn 1</div>
+  </div>
+</header>
+<main id="layout">
+  <section id="board-wrap">
+    <canvas id="board" width="840" height="630"></canvas>
+    <div id="objective-bar">🎯 Objective: defeat every shade on the map.</div>
+    <div id="overlay" class="hidden"></div>
+  </section>
+  <aside id="side-panel">
+    <div id="unit-panel" class="panel"></div>
+    <div id="forecast-panel" class="panel hidden"></div>
+    <div id="terrain-panel" class="panel"></div>
+    <div id="action-row">
+      <button id="btn-wait" class="action-btn hidden">⏳ Wait</button>
+      <button id="btn-end-turn" class="action-btn primary">▶ End Turn (E)</button>
+    </div>
+    <div id="utility-row">
+      <button id="btn-restart" class="small-btn">↻ Restart map</button>
+      <button id="btn-help" class="small-btn">? How to play</button>
+      <button id="btn-mute" class="small-btn">🔊 Sound on</button>
+    </div>
+    <div id="log-panel" class="panel">
+      <div class="panel-heading">BATTLE LOG</div>
+      <div id="battle-log"></div>
+    </div>
+    <div id="controls-hint">🖱 Click unit → blue tile to move → red enemy to attack.<br>
+    ⌨ Arrows/WASD cursor · Enter confirm · Esc cancel · Tab next unit · E end turn</div>
+  </aside>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
