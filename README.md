@@ -1,8 +1,8 @@
 # 🏮 Lanternfall — Beacon Guard Tactics
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-best--turn--based--tactics--game-ffb52e)](https://make.fun/c/best-turn-based-tactics-game-20261213-1600)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Genre: turn-based tactics](https://img.shields.io/badge/genre-turn--based%20tactics-blue)](https://make.fun/c/best-turn-based-tactics-game-20261213-1600)
+[![make.fun · best-turn-based-tactics-game-20261213-1600](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![rank](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/0xsolsepatu/lanternfall-tactics/rank.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
+[![reward](https://make.fun/badge/best-turn-based-tactics-game-20261213-1600/0xsolsepatu/lanternfall-tactics/reward.svg)](https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600?utm_source=github&utm_medium=readme&utm_campaign=best-turn-based-tactics-game-20261213-1600)
 
 Five Beacon Guards. One lighthouse. A tide of shades rising from black water.
 **Lanternfall** is a complete turn-based tactics game on a 12×9 grid: move each
@@ -25,8 +25,11 @@ guard, read the damage forecast, and hold the light across three campaign maps
 - **5 guard classes**, each with its own silhouette: Lantern Knight (sword &
   shield), Sky Archer (range 2–3, no close counter), Dawn Rider (move 7
   cavalry), Ember Mage (splashing fireballs), Beacon Healer (+12 HP).
-- **4 shade types:** Gloom Shade, Umbral Brute, Void Spitter (range 2–3),
-  and the boss, The Drowned King, with splashing crownfire.
+- **4 shade types + boss:** Gloom Shade (basic wisp), Umbral Brute (slow
+  wall), Void Spitter (range 2–3), Dusk Stalker (move 6, crit 25%, drains
+  half its damage as HP) — and the boss, The Drowned King, with splashing
+  crownfire. Counterattacks trigger on the resolved outcome: a missed
+  lethal-estimate strike still draws the defender's counter.
 - **Forecast before you commit:** damage, hit %, crit %, splash victims and
   the enemy counterattack — plus floating damage numbers and MISS reasons
   ("MISS — Pine Forest cover: −20% hit") when a strike whiffs.
@@ -67,7 +70,7 @@ python3 -m http.server 8000
 ## 🏆 Bounty
 
 Built for the make.fun bounty:
-https://make.fun/c/best-turn-based-tactics-game-20261213-1600
+https://make.fun/bounty/best-turn-based-tactics-game-20261213-1600
 
 ## 📄 License
 

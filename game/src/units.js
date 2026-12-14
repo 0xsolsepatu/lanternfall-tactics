@@ -1,6 +1,6 @@
-// Unit class definitions for Lanternfall: five Beacon Guard classes and
-// four shade types. Each class has a distinct silhouette, colour and icon
-// so the board stays readable when a screenshot is shrunk down.
+// Unit class definitions for Lanternfall: five Beacon Guard classes,
+// four shade types, and the boss. Each class has a distinct silhouette,
+// colour and icon so the board stays readable in a shrunk screenshot.
 
 export const PLAYER_CLASSES = {
   knight: {
@@ -54,6 +54,12 @@ export const ENEMY_CLASSES = {
     hit: 84, crit: 12, color: '#1f6b6b', trim: '#a7fff2',
     blurb: 'Spits void from 2–3 tiles. Rush it up close.',
   },
+  stalker: {
+    className: 'Dusk Stalker', icon: '🦇', silhouette: 'wisp',
+    maxHp: 14, attack: 8, defense: 1, move: 6, minRange: 1, maxRange: 1,
+    hit: 90, crit: 25, color: '#5b1f4d', trim: '#ff9ad5', drain: true,
+    blurb: 'Fast flanker. Drains half the damage it deals as HP.',
+  },
   boss: {
     className: 'The Drowned King', icon: '👑', silhouette: 'crowned-giant',
     maxHp: 46, attack: 13, defense: 6, move: 4, minRange: 1, maxRange: 2,
@@ -91,6 +97,7 @@ export function createUnit(side, classKey, displayName, gridX, gridY) {
     hit: template.hit,
     crit: template.crit,
     splash: Boolean(template.splash),
+    drain: Boolean(template.drain),
     healPower: template.healPower || 0,
     acted: false,
     hasMoved: false,

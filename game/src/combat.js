@@ -36,7 +36,10 @@ export function forecastStrike(map, attacker, attackerX, attackerY, defender) {
 // and splash victims for area attacks.
 export function forecastExchange(map, units, attacker, attackerX, attackerY, defender) {
   const strike = forecastStrike(map, attacker, attackerX, attackerY, defender);
-  const defenderCanCounter = defender.hp > strike.damage &&
+  // Counterattack depends on the resolved outcome, not the lethal
+  // estimate: a missed (or non-lethal crit-short) strike leaves the
+  // defender alive to counter. Resolution gates on defender.alive.
+  const defenderCanCounter =
     isInAttackRange(map, defender, defender.x, defender.y,
       { x: attackerX, y: attackerY });
   const counter = defenderCanCounter
@@ -54,6 +57,7 @@ export function forecastExchange(map, units, attacker, attackerX, attackerY, def
     splashVictims,
     splashDamage: Math.max(1, Math.floor(strike.damage / 2)),
     lethal: strike.damage >= defender.hp,
+    counterOnlyIfSurvives: Boolean(counter) && strike.damage >= defender.hp,
   };
 }
 

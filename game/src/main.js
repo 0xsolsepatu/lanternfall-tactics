@@ -261,6 +261,15 @@ async function performAttack(attacker, defender) {
     sound.playHitSound();
     logBattle(attacker.icon + ' ' + attacker.name + ' hits ' + defender.name +
       ' for ' + result.damage + (result.crit ? ' (CRITICAL!)' : '') + '.');
+    if (attacker.drain && attacker.alive) {
+      const drained = Math.min(attacker.maxHp - attacker.hp,
+        Math.floor(result.damage / 2));
+      if (drained > 0) {
+        attacker.hp += drained;
+        spawnFloater(attacker.x, attacker.y, '🦇 +' + drained, '#ff9ad5', 26);
+        logBattle('🦇 ' + attacker.name + ' drains ' + drained + ' HP.');
+      }
+    }
   } else {
     spawnFloater(defender.x, defender.y, result.missReason, '#a7d8ff', 24);
     sound.playMissSound();
@@ -286,6 +295,15 @@ async function performAttack(attacker, defender) {
       sound.playHitSound();
       logBattle('↩️ ' + defender.name + ' counterattacks ' + attacker.name +
         ' for ' + counterResult.damage + '.');
+      if (defender.drain && defender.alive) {
+        const drained = Math.min(defender.maxHp - defender.hp,
+          Math.floor(counterResult.damage / 2));
+        if (drained > 0) {
+          defender.hp += drained;
+          spawnFloater(defender.x, defender.y, '🦇 +' + drained, '#ff9ad5', 26);
+          logBattle('🦇 ' + defender.name + ' drains ' + drained + ' HP.');
+        }
+      }
     } else {
       spawnFloater(attacker.x, attacker.y, counterResult.missReason, '#a7d8ff', 24);
       sound.playMissSound();
@@ -621,7 +639,8 @@ function renderForecastPanel() {
     bindForecastButtons();
     return;
   }
-  const { strike, counter, splashVictims, splashDamage, lethal } = pending.exchange;
+  const { strike, counter, splashVictims, splashDamage, lethal,
+    counterOnlyIfSurvives } = pending.exchange;
   let html =
     '<div class="forecast-title">⚔️ DAMAGE FORECAST</div>' +
     '<div class="forecast-vs">' + pending.attacker.icon + ' ' + pending.attacker.name +
@@ -636,7 +655,8 @@ function renderForecastPanel() {
   }
   if (counter) {
     html += forecastRow('↩️ Counterattack',
-      counter.damage + ' dmg · ' + counter.hitChance + '% hit');
+      counter.damage + ' dmg · ' + counter.hitChance + '% hit' +
+      (counterOnlyIfSurvives ? ' (if it survives — a miss still draws it)' : ''));
   } else {
     html += forecastRow('↩️ Counterattack', 'none — out of range');
   }

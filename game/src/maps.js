@@ -70,7 +70,7 @@ export const CAMPAIGN_MAPS = [
     enemySpawns: [
       ['shade', 'Shade', 9, 2],
       ['shade', 'Shade', 10, 4],
-      ['shade', 'Shade', 9, 6],
+      ['stalker', 'Stalker', 9, 6],
       ['spitter', 'Spitter', 11, 3],
       ['brute', 'Brute', 10, 7],
     ],
@@ -138,6 +138,7 @@ export const CAMPAIGN_MAPS = [
       ['spitter', 'Spitter', 9, 1],
       ['shade', 'Shade', 4, 4],
       ['shade', 'Shade', 7, 4],
+      ['stalker', 'Stalker', 6, 5],
     ],
   },
 ];
