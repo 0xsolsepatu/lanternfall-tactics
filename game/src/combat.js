@@ -57,7 +57,10 @@ export function forecastExchange(map, units, attacker, attackerX, attackerY, def
     splashVictims,
     splashDamage: Math.max(1, Math.floor(strike.damage / 2)),
     lethal: strike.damage >= defender.hp,
-    counterOnlyIfSurvives: Boolean(counter) && strike.damage >= defender.hp,
+    // A crit can kill where the base hit cannot, so the counter is
+    // conditional whenever either outcome is lethal — not base alone.
+    counterOnlyIfSurvives: Boolean(counter) &&
+      Math.max(strike.damage, strike.critDamage) >= defender.hp,
   };
 }
 

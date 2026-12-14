@@ -62,6 +62,7 @@ python3 -m http.server 8000
 | `game/src/units.js` | Guard/shade class definitions |
 | `game/src/pathfinding.js` | Movement range (Dijkstra), threat tiles, path preview |
 | `game/src/combat.js` | Damage forecast, hit/crit rolls, counterattacks, splash, healing |
+| `game/src/combat.test.js` | Regression tests: crit-kill counter forecast, Dusk Stalker spawns on all 3 maps (`node game/src/combat.test.js`) |
 | `game/src/enemy-ai.js` | Shade decision-making (best strike, else advance) |
 | `game/src/render-board.js` | Canvas rendering: terrain, overlays, silhouettes, HP bars |
 | `game/src/input.js` | Mouse + keyboard → board intents |

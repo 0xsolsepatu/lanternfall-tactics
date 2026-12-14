@@ -104,7 +104,7 @@ export const CAMPAIGN_MAPS = [
       ['brute', 'Brute', 8, 4],
       ['spitter', 'Spitter', 10, 2],
       ['spitter', 'Spitter', 10, 6],
-      ['shade', 'Shade', 7, 6],
+      ['stalker', 'Stalker', 7, 6],
     ],
   },
   {

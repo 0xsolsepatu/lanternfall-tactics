@@ -656,7 +656,9 @@ function renderForecastPanel() {
   if (counter) {
     html += forecastRow('↩️ Counterattack',
       counter.damage + ' dmg · ' + counter.hitChance + '% hit' +
-      (counterOnlyIfSurvives ? ' (if it survives — a miss still draws it)' : ''));
+      (counterOnlyIfSurvives
+        ? ' (only if it survives — a miss or non-lethal hit still draws it)'
+        : ''));
   } else {
     html += forecastRow('↩️ Counterattack', 'none — out of range');
   }
